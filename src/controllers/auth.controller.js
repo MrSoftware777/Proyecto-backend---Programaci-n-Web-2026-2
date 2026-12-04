@@ -1,14 +1,14 @@
 const authService = require("../services/auth.service");
 
+// Controlador de inicio de sesión
 exports.login = async (req, res, next) => {
   try {
-    let { email, password } = req.body || {};
+    const { email, password } = req.body || {};
 
-    if (!email || String(email).startsWith("{{")) {
-      email = "admin@gmail.com";
-    }
-    if (!password || String(password).startsWith("{{")) {
-      password = "admin123";
+    if (!email || !password) {
+      return res.status(400).json({
+        message: "Debe proporcionar correo electrónico y contraseña",
+      });
     }
 
     const token = await authService.loginUser(email, password);

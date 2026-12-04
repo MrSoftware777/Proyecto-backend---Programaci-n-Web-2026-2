@@ -15,8 +15,10 @@ async function seed() {
     await sequelize.query('DELETE FROM "proyectos"');
     await sequelize.query('DELETE FROM "usuarios"');
 
-    // Reiniciar secuencia de id
+    // Reiniciar secuencias de autoincremento
     await sequelize.query('ALTER SEQUENCE usuarios_id_seq RESTART WITH 1');
+    await sequelize.query('ALTER SEQUENCE proyectos_id_seq RESTART WITH 1');
+    await sequelize.query('ALTER SEQUENCE usuarios_proyectos_id_seq RESTART WITH 1');
 
     const admin = await User.create({
       nombre: "Admin Principal",

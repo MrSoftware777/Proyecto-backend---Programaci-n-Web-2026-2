@@ -7,9 +7,19 @@ const {
 } = require("../middlewares/auth.middleware");
 const ROLES = require("../utils/constants");
 
-// Crear usuario
-router.post("/", userController.createUser);
-router.post("/create", userController.createUser);
+// Crear usuario (solo administradores autenticados)
+router.post(
+  "/",
+  authenticateToken,
+  checkRole([ROLES.ADMIN]),
+  userController.createUser,
+);
+router.post(
+  "/create",
+  authenticateToken,
+  checkRole([ROLES.ADMIN]),
+  userController.createUser,
+);
 
 // Actualizar usuario
 router.put(

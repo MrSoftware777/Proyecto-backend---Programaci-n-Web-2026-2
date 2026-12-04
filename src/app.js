@@ -1,41 +1,31 @@
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
 const app = express();
 const authRoutes = require("./routes/auth.routes");
 const userRoutes = require("./routes/user.routes");
 const projectRoutes = require("./routes/project.routes");
 const errorHandler = require("./middlewares/error.middleware");
 
+// Configuración de middlewares de seguridad, registro y parseo
 app.use(cors());
+app.use(helmet({ crossOriginResourcePolicy: false }));
+app.use(morgan("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.text({ type: "*/*" }));
 
-
-app.use((req, res, next) => {
-  if (typeof req.body === "string" && req.body.trim()) {
-    try {
-      req.body = JSON.parse(req.body);
-    } catch (e) {
-      req.body = {};
-    }
-  }
-  if (!req.body || typeof req.body !== "object") {
-    req.body = {};
-  }
-  next();
-});
-
-
+// Rutas principales de la API
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
 
-
+// Rutas versionadas para consumo del frontend
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
 app.use("/api/v1/projects", projectRoutes);
 
+// Middleware global de manejo de errores
 app.use(errorHandler);
 
 module.exports = app;
